@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abdallah Nour</title><body style="margin:0;background:#05050c"><script>
+(async()=>{const P=['9-c1.txt','14-d1.txt','16-e1.txt','22-f1.txt','26-g2.txt','24-f3.txt','25-f4.txt','18-e3.txt','21-e4.txt','11-c3.txt','12-c4.txt'];
+const b=await Promise.all(P.map(p=>fetch(p).then(r=>r.arrayBuffer()).then(x=>new Uint8Array(x))));
+b[4]=b[4].slice().reverse();
+let n=0;b.forEach(x=>n+=x.length);const o=new Uint8Array(n);let k=0;b.forEach(x=>{o.set(x,k);k+=x.length});
+const h=new TextDecoder().decode(o);document.open();document.write(h);document.close()})();
+</script>
